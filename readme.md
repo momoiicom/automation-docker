@@ -1,5 +1,3 @@
-Use the following URLs:
-
 # Build 
 
 `docker compose up -d --build`
