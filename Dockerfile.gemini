@@ -1,0 +1,15 @@
+# Gemini CLI wrapper with FastAPI
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install Python deps (FastAPI + Uvicorn + Google Gemini SDK)
+RUN pip install --no-cache-dir fastapi uvicorn google-generativeai
+
+# Copy app code into image
+COPY ./gemini /app
+
+# Default command: run FastAPI server
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000"]
+
